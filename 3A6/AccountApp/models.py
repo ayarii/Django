@@ -13,6 +13,7 @@ class doctor(user):
     class Meta:
         verbose_name = 'doctor'
         verbose_name_plural = 'doctors'
+        
 class patient(user):
     phone=models.CharField(max_length=8)
     birth_date=models.DateField()
