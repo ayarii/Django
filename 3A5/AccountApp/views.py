@@ -6,18 +6,29 @@ from AccountApp.models import Doctor
 
 # Create your views here.
 
-def index(request,name):
-    return HttpResponse(f"{name} , You're looking to the index page.")
-    #return HttpResponse(f"Hello {name}")
+def index(request):
+    return HttpResponse("Hello")
+
+def hello(request,name):
+    return HttpResponse(f"hello {name}")
+
+
+
 
 def listDoctors(request):
     doctors= Doctor.objects.all()
     return render(request, 'Account/listDoctors.html', {'doctors': doctors})
 
+
+
 class ListDoctorView(ListView):
     model=Doctor
     template_name='Account/listeDoctors.html'
     context_object_name ='doctors'
+
+
+
+
 
 class DoctorDetailView(DetailView):
     model=Doctor
