@@ -18,3 +18,6 @@ class Appointment(models.Model):
     class Meta:
         verbose_name = 'Appointment'
         verbose_name_plural = 'Appointments'
+
+    def __str__(self):
+        return f"Appointment {self.id} - {self.patient.username} with {self.doctor.username} on {self.appointement_date}"
