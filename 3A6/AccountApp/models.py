@@ -13,7 +13,8 @@ class doctor(user):
     class Meta:
         verbose_name = 'doctor'
         verbose_name_plural = 'doctors'
-        
+    def __str__(self):
+        return self.username   
 class patient(user):
     phone=models.CharField(max_length=8)
     birth_date=models.DateField()
@@ -21,9 +22,12 @@ class patient(user):
     class Meta:
         verbose_name = 'patient'
         verbose_name_plural = 'patients'
-
+    def __str__(self):
+        return self.username
 class Speciality(models.Model):
     name = models.CharField(max_length=100)
     class Meta:
         verbose_name = 'speciality'
         verbose_name_plural = 'specialities'
+        def __str__(self):
+            return self.name
