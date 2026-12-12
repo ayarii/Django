@@ -1,0 +1,11 @@
+<h1>Details Doctor </h1>
+{{ doctor.username }}
+{{ doctor.email }}
+{% for app in liste_app %}
+    <p>Motif : {{ app.reason }}</p>
+    <p>Date : {{ app.appointment_date }}</p>
+    <p>Statut : {{ app.status }}</p>
+    <hr>
+{% empty %}
+    <p>Aucun rendez-vous pour ce médecin.</p>
+{% endfor %}

@@ -14,8 +14,8 @@ class Appointment(models.Model):
     updated_at=models.DateTimeField(auto_now=True)
     status=models.CharField(max_length=10,choices=status.choices,default=status.PENDING)
     #status=models.CharField(max_length=10,choices=[status.PENDING,status.CONFIRMED,status.CANCELLED],default=status.PENDING)
-    doctor=models.ForeignKey('AccountApp.doctor',on_delete=models.CASCADE,null=True,blank=True)
-    patient=models.ForeignKey('AccountApp.patient',on_delete=models.CASCADE,null=True,blank=True)
+    doctor=models.ForeignKey('AccountApp.doctor',on_delete=models.CASCADE,null=True,blank=True,related_name='appointements')
+    patient=models.ForeignKey('AccountApp.patient',on_delete=models.CASCADE,null=True,blank=True,related_name='appointements')
     def __str__(self):
         return f"Appointment with Dr. {self.doctor} for {self.patient} on {self.appointment_date}"
     
