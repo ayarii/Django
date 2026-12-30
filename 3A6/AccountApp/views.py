@@ -1,9 +1,11 @@
-from django.http import Http404, HttpResponse, request
-from django.shortcuts import get_object_or_404, render
-from django.urls import reverse_lazy
+from django.http import Http404, HttpResponse, HttpResponseRedirect, request
+from django.shortcuts import get_object_or_404, render,redirect
+from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
-from AccountApp.models import doctor, patient
+from AccountApp.models import doctor, patient, user
 from AppointmentApp.models import Appointment
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.forms import UserCreationForm
 
 # Create your views here.
 def homePage(request,name):
@@ -74,3 +76,40 @@ class MesRdvs(ListView):
         context=super().get_context_data(**kwargs)
         context['patient']=self.patient
         return context
+
+
+
+def loginPage(request):
+
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+        if user is not None:
+            if user.is_active:
+                login(request, user)
+                return HttpResponseRedirect(reverse('listDoctors'))
+            else:
+                return render(request, 'Account/login.html',
+                    {'error': 'Compte inactif'})
+        else:
+            return render(request, 'Account/login.html',
+                {'error': "Nom d'utilisateur ou mot de passe incorrect"})
+
+    return render(request, 'Account/login.html')
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'Account/register.html',{'form': form})
+
+
